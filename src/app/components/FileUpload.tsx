@@ -8,6 +8,8 @@ import {
   ImageKitUploadNetworkError,
   upload,
 } from "@imagekit/next";
+import { ImageIcon, Upload, Video } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type FileUploadProps = {
@@ -143,34 +145,83 @@ const FileUpload = ({ fileType }: FileUploadProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-y-3">
-      {/* File input element using React ref */}
-      <div className="w-full rounded-sm p-2 bg-foreground text-background">
-        <label>
-          <p>Upload File</p>
-          <input type="file" ref={fileInputRef} />
-        </label>
-      </div>
-      {/* Button to trigger the upload process */}
-      <button
-        type="button"
-        className="px-4 py-2 rounded-md w-full bg-foreground text-background"
-        onClick={handleUpload}
-      >
-        Upload file
-      </button>
-      <br />
-      {error && <p className="text-red-500">{error}</p>}
-      <br />
-      {/* Display the current upload progress */}
+    <div className="bg-background rounded-xl w-full max-w-xl">
+      <div className=" rounded-2xl border-rose-100 p-5 shadow-sm sm:p-7">
+        {/* <div className="mb-6 flex items-center gap-4">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+            {fileType === "image" ? (
+              <ImageIcon aria-hidden="true" size={23} />
+            ) : (
+              <Video aria-hidden="true" size={23} />
+            )}
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-foreground/90">
+              Upload a {fileType}
+            </h2>
+            <p className="mt-1 text-sm text-foreground/70">
+              Choose a {fileType} from your device to get started.
+            </p>
+          </div>
+        </div> */}
 
-      {progress != 0 && (
-        <p className="w-full">
-          <span>Upload progress:</span>
-          <br />
-          <progress className="w-full" value={progress} max={100}></progress>
-        </p>
-      )}
+        {fileInputRef.current &&
+          fileInputRef.current.files &&
+          fileInputRef.current.files[0] && (
+            <div className="mb-5 overflow-hidden rounded-xl border border-zinc-200 bg-background/90 text-center text-sm text-foreground/70">
+              <Image
+                src={URL.createObjectURL(fileInputRef.current.files[0])}
+                alt="Preview"
+                width={300}
+                height={300}
+                className="mx-auto max-h-72 w-full object-contain"
+              />
+            </div>
+          )}
+
+        <label className="block cursor-pointer rounded-xl border-dashed border-rose-200 bg-background/60 p-5 transition-colors hover:border-rose-400 hover:bg-background/1 sm:p-6">
+          <span className="mb-3 flex items-center gap-2 text-sm font-medium text-foreground/90">
+            <Upload aria-hidden="true" className="text-rose-600" size={18} />
+            Select {fileType}
+          </span>
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="block w-full cursor-pointer text-sm text-foreground/80 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-rose-600 file:px-4 file:py-2 file:font-medium file:text-white hover:file:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2"
+          />
+        </label>
+
+        <button
+          type="button"
+          className="mt-5 w-full rounded-xl bg-foreground text-background px-4 py-3 text-sm font-semibold shadow-sm transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2"
+          onClick={handleUpload}
+        >
+          Upload {fileType}
+        </button>
+
+        {error && (
+          <p
+            role="alert"
+            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {error}
+          </p>
+        )}
+
+        {progress != 0 && (
+          <div className="mt-5">
+            <div className="mb-2 flex justify-between text-sm">
+              <span className="font-medium text-zinc-700">Upload progress</span>
+              <span className="text-zinc-500">{Math.round(progress)}%</span>
+            </div>
+            <progress
+              className="h-2 w-full overflow-hidden rounded-full accent-rose-600"
+              value={progress}
+              max={100}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

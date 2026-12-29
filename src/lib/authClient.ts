@@ -1,6 +1,6 @@
-import { createAuthClient } from "better-auth/client";
-import { username } from "better-auth/plugins";
+import { createAuthClient } from "better-auth/react";
+import { usernameClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-  plugins: [username({ minUsernameLength: 3, maxUsernameLength: 30 })],
+  plugins: [usernameClient()],
 });
